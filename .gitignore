@@ -3,8 +3,9 @@
 !.env.example
 !.env.external.example
 vendor/
-writable/
-!be/writable/.gitkeep
+be/writable/*/*
+be/writable/*.log
+!be/writable/*/.gitkeep
 .phpunit.cache/
 .php-cs-fixer.cache
 node_modules/
