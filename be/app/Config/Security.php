@@ -6,9 +6,9 @@ use CodeIgniter\Config\BaseConfig;
 
 class Security extends BaseConfig
 {
-    public string $csrfProtection = 'cookie';
+    public string $csrfProtection = 'session';
 
-    public bool $tokenRandomize = false;
+    public bool $tokenRandomize = true;
 
     public string $tokenName = 'csrf_test_name';
 
@@ -18,7 +18,7 @@ class Security extends BaseConfig
 
     public int $expires = 7200;
 
-    public bool $regenerate = true;
+    public bool $regenerate = false;
 
-    public bool $redirect = (ENVIRONMENT === 'production');
+    public bool $redirect = false;
 }

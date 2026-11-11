@@ -2,6 +2,8 @@
 
 namespace Config;
 
+use App\Shared\Config\Env;
+
 use CodeIgniter\Config\BaseConfig;
 use DateTimeInterface;
 
@@ -22,4 +24,11 @@ class Cookie extends BaseConfig
     public string $samesite = 'Lax';
 
     public bool $raw = false;
+
+    public function __construct()
+    {
+        parent::__construct();
+
+        $this->secure = Env::flag('COOKIE_SECURE', true);
+    }
 }

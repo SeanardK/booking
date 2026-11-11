@@ -2,6 +2,9 @@
 
 namespace Config;
 
+use App\Features\Auth\AuthFilter;
+use App\Shared\Http\RateLimit;
+
 use App\Shared\Http\RequestGate;
 
 use CodeIgniter\Config\Filters as BaseFilters;
@@ -28,6 +31,8 @@ class Filters extends BaseFilters
         'pagecache'     => PageCache::class,
         'performance'   => PerformanceMetrics::class,
         'gate'          => RequestGate::class,
+        'auth'          => AuthFilter::class,
+        'throttle'      => RateLimit::class,
     ];
 
     public array $required = [
@@ -38,6 +43,9 @@ class Filters extends BaseFilters
     public array $globals = [
         'before' => [
             'gate',
+            'csrf',
+            'auth' => ['except' => ['api/health', 'api/auth/*']],
+            'throttle' => ['except' => ['api/auth/*']],
         ],
         'after' => [
             'gate',
