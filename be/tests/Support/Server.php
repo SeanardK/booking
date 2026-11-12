@@ -61,7 +61,7 @@ final class Server
         $database->query('SET FOREIGN_KEY_CHECKS = 0');
         foreach (self::tables($database) as $table) {
             if ($table !== 'migrations') {
-                $database->query("TRUNCATE TABLE `{$table}`");
+                $database->query("DELETE FROM `{$table}`");
             }
         }
         $database->query('SET FOREIGN_KEY_CHECKS = 1');
