@@ -1,6 +1,7 @@
 <?php
 
 use App\Features\Auth\AuthController;
+use App\Features\Availability\AvailabilityController;
 use App\Features\Resources\ResourceController;
 use App\Shared\Http\HealthController;
 use CodeIgniter\Router\RouteCollection;
@@ -16,3 +17,5 @@ $routes->get('api/resources', [ResourceController::class, 'index']);
 $routes->post('api/resources', [ResourceController::class, 'create'], ['filter' => 'auth:admin']);
 $routes->patch('api/resources/(:num)', [ResourceController::class, 'update/$1'], ['filter' => 'auth:admin']);
 $routes->delete('api/resources/(:num)', [ResourceController::class, 'delete/$1'], ['filter' => 'auth:admin']);
+
+$routes->get('api/resources/(:num)/availability', [AvailabilityController::class, 'show/$1']);
