@@ -45,7 +45,11 @@ final class ResourceRepository
 
     public function delete(int $id): void
     {
-        Database::connect()->table('resources')->where('id', $id)->delete();
+        $database = Database::connect();
+        if ($database->table('bookings')->where('resource_id', $id)->countAllResults() > 0) {
+            throw ApiError::conflict('This room has bookings. Deactivate it instead.');
+        }
+        $database->table('resources')->where('id', $id)->delete();
     }
 
     private function save(callable $work): void
