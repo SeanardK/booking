@@ -52,6 +52,25 @@ final class BookingService
         });
     }
 
+    public function cancel(User $user, int $id): void
+    {
+        $this->transaction(function (BaseConnection $database) use ($user, $id): void {
+            $row = $database->query('SELECT * FROM bookings WHERE id = ? FOR UPDATE', [$id])->getRowArray();
+            if ($row === null || (! $user->isAdmin() && (int) $row['user_id'] !== $user->id)) {
+                throw ApiError::notFound();
+            }
+            if ($row['status'] !== 'confirmed') {
+                throw ApiError::conflict('This booking is already cancelled.');
+            }
+            if (Clock::fromStored($row['starts_at']) <= Clock::now()) {
+                throw ApiError::conflict('A booking that has started cannot be cancelled.');
+            }
+            $database->table('bookings')->where('id', $id)
+                ->update(['status' => 'cancelled', 'cancelled_at' => Clock::stored(Clock::now())]);
+            $database->table('booking_slots')->where('booking_id', $id)->delete();
+        });
+    }
+
     private function transaction(callable $work): mixed
     {
         $database = Database::connect();

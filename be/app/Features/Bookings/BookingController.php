@@ -9,6 +9,21 @@ use CodeIgniter\HTTP\ResponseInterface;
 
 final class BookingController extends ApiController
 {
+    public function index(): ResponseInterface
+    {
+        [$bookings, $meta] = (new BookingList())->page(CurrentUser::require(), (array) $this->request->getGet());
+
+        return $this->ok($bookings, 'Bookings found.', 200, $meta);
+    }
+
+    public function cancel(string $id): ResponseInterface
+    {
+        $user = CurrentUser::require();
+        (new BookingService())->cancel($user, (int) $id);
+
+        return $this->ok(BookingRepository::view((new BookingRepository())->find((int) $id), $user), 'Booking cancelled.');
+    }
+
     public function create(): ResponseInterface
     {
         $user = CurrentUser::require();
