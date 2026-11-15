@@ -22,3 +22,5 @@ $routes->delete('api/resources/(:num)', [ResourceController::class, 'delete/$1']
 $routes->get('api/resources/(:num)/availability', [AvailabilityController::class, 'show/$1']);
 
 $routes->post('api/bookings', [BookingController::class, 'create']);
+$routes->get('api/bookings', [BookingController::class, 'index']);
+$routes->post('api/bookings/(:num)/cancel', [BookingController::class, 'cancel/$1']);
