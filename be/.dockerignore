@@ -1,0 +1,10 @@
+vendor
+tests
+writable/*/*
+!writable/*/.gitkeep
+.phpunit.cache
+.php-cs-fixer.cache
+.env
+.env.*
+.git
+*.log

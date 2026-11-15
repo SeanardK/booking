@@ -1,0 +1,2 @@
+*.sh text eol=lf
+be/spark text eol=lf
