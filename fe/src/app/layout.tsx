@@ -7,7 +7,7 @@ import '@mantine/dates/styles.css';
 import '@mantine/notifications/styles.css';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { Providers } from '@/shared/theme/Providers';
+import { Providers } from './providers';
 
 export const metadata: Metadata = {
   title: { default: 'Slotwise', template: '%s | Slotwise' },
