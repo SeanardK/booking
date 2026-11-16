@@ -1,12 +1,15 @@
-import { Container, Title, Text } from '@mantine/core';
+import { Container, Text, Title } from '@mantine/core';
+import { RequireUser } from '@/features/auth';
+import { AppHeader } from '@/features/shell/Sections/AppHeader';
 
 export default function HomePage() {
   return (
-    <main>
-      <Container py="xl">
-        <Title order={1}>Slotwise</Title>
-        <Text c="dimmed">Room booking.</Text>
+    <RequireUser>
+      <AppHeader />
+      <Container component="main" py="xl">
+        <Title order={1}>Rooms</Title>
+        <Text c="dimmed">The calendar arrives in the next change.</Text>
       </Container>
-    </main>
+    </RequireUser>
   );
 }

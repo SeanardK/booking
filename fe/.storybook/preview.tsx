@@ -6,7 +6,7 @@ import '@mantine/dates/styles.css';
 import '@mantine/notifications/styles.css';
 import { MantineProvider } from '@mantine/core';
 import type { Preview } from '@storybook/react-vite';
-import { theme } from '../src/shared/theme/theme';
+import { theme } from '../src/lib/theme';
 
 const preview: Preview = {
   decorators: [
