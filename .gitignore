@@ -14,3 +14,4 @@ coverage/
 storybook-static/
 next-env.d.ts
 *.log
+*.tsbuildinfo
