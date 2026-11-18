@@ -8,7 +8,7 @@ import { useSession } from '../../hooks/useSession';
 function Waiting() {
   return (
     <Center mih="100dvh">
-      <Loader size="sm" aria-label="Loading" />
+      <Loader size="sm" role="status" aria-label="Loading" />
     </Center>
   );
 }

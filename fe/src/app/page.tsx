@@ -1,15 +1,15 @@
-import { Container, Text, Title } from '@mantine/core';
+import type { Metadata } from 'next';
 import { RequireUser } from '@/features/auth';
+import { Calendar } from '@/features/calendar';
 import { AppHeader } from '@/features/shell/Sections/AppHeader';
+
+export const metadata: Metadata = { title: 'Calendar' };
 
 export default function HomePage() {
   return (
     <RequireUser>
       <AppHeader />
-      <Container component="main" py="xl">
-        <Title order={1}>Rooms</Title>
-        <Text c="dimmed">The calendar arrives in the next change.</Text>
-      </Container>
+      <Calendar />
     </RequireUser>
   );
 }

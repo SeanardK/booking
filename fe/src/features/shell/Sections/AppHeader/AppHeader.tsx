@@ -1,15 +1,33 @@
 'use client';
 
 import { Button, Group, Text } from '@mantine/core';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useSession } from '@/features/auth';
 import { Brand } from '@/components/Brand';
+import classes from './AppHeader.module.css';
+
+const links = [{ href: '/', label: 'Calendar' }];
 
 export function AppHeader() {
   const { user, signOut } = useSession();
+  const pathname = usePathname();
   return (
-    <Group component="header" justify="space-between" px="md" h={56} wrap="nowrap" style={{ borderBottom: '1px solid var(--mantine-color-dark-4)' }}>
+    <header className={classes.header}>
       <Brand />
-      <Group gap="sm" wrap="nowrap">
+      <nav className={classes.nav} aria-label="Main">
+        {links.map((link) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            className={classes.link}
+            aria-current={pathname === link.href ? 'page' : undefined}
+          >
+            {link.label}
+          </Link>
+        ))}
+      </nav>
+      <Group gap="sm" wrap="nowrap" className={classes.who}>
         <Text fz="sm" c="dimmed" truncate maw={160}>
           {user?.name}
         </Text>
@@ -17,6 +35,6 @@ export function AppHeader() {
           Sign out
         </Button>
       </Group>
-    </Group>
+    </header>
   );
 }
