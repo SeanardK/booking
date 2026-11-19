@@ -16,6 +16,8 @@ const meta: Meta<typeof WeekGrid> = {
     resource,
     timezone: 'Asia/Jakarta',
     busy: false,
+    draft: { day: '2026-12-08', start: '14:00', end: '15:00' },
+    onPick: () => undefined,
     windows: [
       { startsAt: '2026-12-08T01:30:00Z', endsAt: '2026-12-08T03:00:00Z', mine: true, bookingId: 1 },
       { startsAt: '2026-12-07T02:00:00Z', endsAt: '2026-12-07T04:00:00Z', mine: false },
@@ -39,3 +41,7 @@ export const Default: StoryObj<typeof WeekGrid> = {};
 export const Empty: StoryObj<typeof WeekGrid> = { args: { windows: [] } };
 
 export const Loading: StoryObj<typeof WeekGrid> = { args: { busy: true } };
+
+export const SelectionOverlapsBooking: StoryObj<typeof WeekGrid> = {
+  args: { draft: { day: '2026-12-09', start: '11:00', end: '12:30' } },
+};

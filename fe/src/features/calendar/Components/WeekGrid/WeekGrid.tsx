@@ -1,9 +1,10 @@
 import { VisuallyHidden } from '@mantine/core';
+import { overlaps } from '@/features/bookings';
 import { dayjs } from '@/lib/dayjs';
-import { ROW_HEIGHT } from '../../constants';
+import { ROW_HEIGHT, SLOT_MINUTES } from '../../constants';
 import type { Resource, TakenWindow } from '../../types';
 import { hourMarks, openRange, place, windowText } from '../../utils/grid';
-import { dayLabel } from '../../utils/week';
+import { dayLabel, minutesOfClock } from '@/utils/dates';
 import classes from './WeekGrid.module.css';
 
 type Props = {
@@ -15,11 +16,14 @@ type Props = {
   windows: TakenWindow[];
   timezone: string;
   busy: boolean;
+  draft: { day: string; start: string; end: string };
+  onPick: (day: string, minutes: number) => void;
 };
 
-export function WeekGrid({ days, today, selectedDay, onSelectDay, resource, windows, timezone, busy }: Props) {
+export function WeekGrid({ days, today, selectedDay, onSelectDay, resource, windows, timezone, busy, draft, onPick }: Props) {
   const { open, close } = openRange(resource.opensAt, resource.closesAt);
   const height = ((close - open) / 30) * ROW_HEIGHT;
+  const clash = overlaps(draft, windows, timezone);
 
   return (
     <>
@@ -66,8 +70,14 @@ export function WeekGrid({ days, today, selectedDay, onSelectDay, resource, wind
               data-past={day < today}
               data-selected={day === selectedDay}
               aria-label={dayLabel(day)}
+              onClick={(event) => {
+                if ((event.target as HTMLElement).closest('li[data-kind]')) return;
+                const box = event.currentTarget.getBoundingClientRect();
+                const row = Math.floor((event.clientY - box.top) / ROW_HEIGHT);
+                onPick(day, open + row * SLOT_MINUTES);
+              }}
             >
-              {placed.length === 0 ? (
+              {placed.length === 0 && draft.day !== day ? (
                 <li>
                   <VisuallyHidden>Nothing booked</VisuallyHidden>
                 </li>
@@ -86,6 +96,26 @@ export function WeekGrid({ days, today, selectedDay, onSelectDay, resource, wind
                   </small>
                 </li>
               ))}
+              {draft.day === day ? (
+                <li
+                  className={classes.slot}
+                  data-kind="pick"
+                  data-clash={clash}
+                  style={{
+                    top: ((minutesOfClock(draft.start) - open) / SLOT_MINUTES) * ROW_HEIGHT,
+                    height: ((minutesOfClock(draft.end) - minutesOfClock(draft.start)) / SLOT_MINUTES) * ROW_HEIGHT,
+                  }}
+                >
+                  {clash ? (
+                    <VisuallyHidden>Your selection overlaps a booking</VisuallyHidden>
+                  ) : (
+                    <>
+                      <VisuallyHidden>Your selection, </VisuallyHidden>
+                      {draft.start} to {draft.end}
+                    </>
+                  )}
+                </li>
+              ) : null}
             </ul>
           );
         })}
