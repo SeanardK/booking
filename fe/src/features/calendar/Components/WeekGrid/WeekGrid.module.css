@@ -97,6 +97,22 @@
   color: var(--mantine-color-dark-2);
 }
 
+.slot[data-kind='pick'] {
+  border: 2px dashed var(--mantine-color-teal-4);
+  background: rgb(92 207 188 / 12%);
+  color: var(--mantine-color-teal-4);
+}
+
+.slot[data-kind='pick'][data-clash='true'] {
+  border-color: var(--mantine-color-red-4);
+  background: transparent;
+  z-index: 1;
+}
+
+.col {
+  cursor: pointer;
+}
+
 @media (max-width: 900px) {
   .strip {
     display: grid;

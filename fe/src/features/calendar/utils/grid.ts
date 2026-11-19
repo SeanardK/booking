@@ -1,6 +1,6 @@
 import { ROW_HEIGHT, SLOT_MINUTES } from '../constants';
 import type { TakenWindow } from '../types';
-import { clock, minutesOfClock, startOfDay } from './week';
+import { clock, minutesOfClock, startOfDay } from '@/utils/dates';
 import { dayjs } from '@/lib/dayjs';
 
 export type Placement = { top: number; height: number };

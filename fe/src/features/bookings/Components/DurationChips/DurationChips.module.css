@@ -1,0 +1,39 @@
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  padding: 0;
+  margin-bottom: 6px;
+  color: var(--mantine-color-dark-2);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.chip {
+  min-height: 28px;
+  padding: 4px 10px;
+  border: 1px solid var(--mantine-color-dark-4);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--mantine-color-dark-2);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip[aria-pressed='true'] {
+  border-color: var(--mantine-color-teal-4);
+  color: var(--mantine-color-teal-4);
+}
+
+.chip:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}

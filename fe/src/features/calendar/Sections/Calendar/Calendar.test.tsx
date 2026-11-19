@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderUi } from '@/test/render';
@@ -67,8 +67,48 @@ describe('Calendar', () => {
     await userEvent.click(screen.getByRole('button', { name: /Room B/ }));
     await waitFor(() => expect(calls.some((call) => call.url.startsWith('/api/resources/2/availability'))).toBe(true));
     expect(screen.getByRole('button', { name: /Room B/ })).toHaveAttribute('aria-pressed', 'true');
-    expect(await screen.findByText('20:00')).toBeInTheDocument();
-    expect(screen.queryByText('08:00')).not.toBeInTheDocument();
+    expect((await screen.findAllByText('20:00')).length).toBeGreaterThan(0);
+    expect(screen.queryAllByText('08:00')).toHaveLength(0);
+  });
+
+  it('turns a click on a free slot into a draft and books it', async () => {
+    const { calls } = mockApi((url, init) => {
+      if (url === '/api/resources') return { body: { message: 'ok', data: rooms } };
+      if (url === '/api/bookings' && init.method === 'POST') {
+        return {
+          status: 201,
+          body: {
+            message: 'ok',
+            data: { id: 9, resourceId: 1, resourceName: 'Room A', startsAt: '', endsAt: '', status: 'confirmed', createdAt: '' },
+          },
+        };
+      }
+      const match = url.match(/^\/api\/resources\/(\d+)\/availability/);
+      if (match) return { body: availability(Number(match[1]), [mine, other]) };
+      return undefined;
+    });
+    renderUi(<Calendar />);
+    const friday = await screen.findByRole('list', { name: 'Friday 4 December' });
+    fireEvent.click(friday, { clientY: 28 * 12 });
+    expect(await screen.findByText('Fri 4 December, 14:00 to 15:00')).toBeInTheDocument();
+    expect(within(friday).getByText('14:00 to 15:00')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Book this time' }));
+    expect(await screen.findByRole('heading', { name: 'Booked' })).toBeInTheDocument();
+    const post = calls.find((call) => call.url === '/api/bookings')!;
+    expect(JSON.parse(String(post.init.body))).toEqual({
+      resourceId: 1,
+      startsAt: '2026-12-04T14:00:00+07:00',
+      endsAt: '2026-12-04T15:00:00+07:00',
+    });
+  });
+
+  it('ignores a click on a booked slot', async () => {
+    api();
+    renderUi(<Calendar />);
+    const friday = await screen.findByRole('list', { name: 'Friday 4 December' });
+    const taken = await within(friday).findByText('Taken');
+    fireEvent.click(taken, { clientY: 28 * 4 });
+    expect(screen.queryByText(/Fri 4 December/)).not.toBeInTheDocument();
   });
 
   it('explains an empty room list', async () => {
