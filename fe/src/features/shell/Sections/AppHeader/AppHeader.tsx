@@ -7,7 +7,10 @@ import { useSession } from '@/features/auth';
 import { Brand } from '@/components/Brand';
 import classes from './AppHeader.module.css';
 
-const links = [{ href: '/', label: 'Calendar' }];
+const links = [
+  { href: '/', label: 'Calendar' },
+  { href: '/bookings', label: 'My bookings' },
+];
 
 export function AppHeader() {
   const { user, signOut } = useSession();
