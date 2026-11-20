@@ -12,4 +12,11 @@ export type Booking = {
   endsAt: string;
   status: 'confirmed' | 'cancelled';
   createdAt: string;
+  user?: { id: number; name: string };
 };
+
+export type Scope = 'upcoming' | 'past';
+
+export type PageMeta = { page: number; limit: number; total: number };
+
+export type BookingPage = { items: Booking[]; meta: PageMeta };

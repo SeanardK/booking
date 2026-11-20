@@ -43,3 +43,7 @@ export function nowMinutes(timezone: string): number {
 export function toOffsetIso(day: string, time: string, timezone: string): string {
   return dayjs.tz(`${day} ${time}`, 'YYYY-MM-DD HH:mm', timezone).format();
 }
+
+export function inZone(instant: string, timezone: string): Dayjs {
+  return dayjs.utc(instant).tz(timezone);
+}

@@ -9,7 +9,7 @@ import { Legend } from '../../Components/Legend';
 import { RoomList } from '../../Components/RoomList';
 import { WeekGrid } from '../../Components/WeekGrid';
 import { WeekToolbar } from '../../Components/WeekToolbar';
-import { DEFAULT_TIMEZONE } from '../../constants';
+import { APP_TIMEZONE } from '@/constants/timezone';
 import { useAvailability } from '../../hooks/useAvailability';
 import { calendarApi } from '../../services/calendar-api';
 import { rangeLabel, startOfWeek, weekDays } from '../../utils/week';
@@ -18,14 +18,14 @@ import classes from './Calendar.module.css';
 export function Calendar() {
   const rooms = useLoad(calendarApi.resources, 'resources');
   const [roomId, setRoomId] = useState<number | null>(null);
-  const [weekStart, setWeekStart] = useState(() => startOfWeek(today(DEFAULT_TIMEZONE)));
-  const [pickedDay, setPickedDay] = useState(() => today(DEFAULT_TIMEZONE));
+  const [weekStart, setWeekStart] = useState(() => startOfWeek(today(APP_TIMEZONE)));
+  const [pickedDay, setPickedDay] = useState(() => today(APP_TIMEZONE));
   const [draft, setDraft] = useState<Draft | null>(null);
 
   const list = rooms.data ?? [];
   const selected = list.find((room) => room.id === roomId) ?? list[0] ?? null;
   const days = weekDays(weekStart);
-  const timezone = DEFAULT_TIMEZONE;
+  const timezone = APP_TIMEZONE;
   const now = today(timezone);
   const selectedDay = days.includes(pickedDay) ? pickedDay : days[0];
   const { availability, loading, error, reload } = useAvailability(selected?.id ?? null, days[0], days[6]);
