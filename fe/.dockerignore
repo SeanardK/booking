@@ -1,0 +1,10 @@
+node_modules
+.next
+storybook-static
+coverage
+.env
+.env.*
+.git
+*.log
+*.tsbuildinfo
+next-env.d.ts
