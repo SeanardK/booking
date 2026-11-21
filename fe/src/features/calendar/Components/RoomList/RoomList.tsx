@@ -1,4 +1,4 @@
-import type { Resource } from '../../types';
+import type { Resource } from '@/types/resource';
 import classes from './RoomList.module.css';
 
 type Props = {

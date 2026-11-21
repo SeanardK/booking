@@ -8,18 +8,20 @@ import { Brand } from '@/components/Brand';
 import classes from './AppHeader.module.css';
 
 const links = [
-  { href: '/', label: 'Calendar' },
-  { href: '/bookings', label: 'My bookings' },
+  { href: '/', label: 'Calendar', admin: false },
+  { href: '/bookings', label: 'My bookings', admin: false },
+  { href: '/rooms', label: 'Rooms', admin: true },
 ];
 
 export function AppHeader() {
   const { user, signOut } = useSession();
   const pathname = usePathname();
+  const visible = links.filter((link) => !link.admin || user?.role === 'admin');
   return (
     <header className={classes.header}>
       <Brand />
       <nav className={classes.nav} aria-label="Main">
-        {links.map((link) => (
+        {visible.map((link) => (
           <Link
             key={link.href}
             href={link.href}
