@@ -12,8 +12,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends libicu-dev \
   && rm -rf /var/lib/apt/lists/*
 RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
   && printf 'expose_php=Off\n' > "$PHP_INI_DIR/conf.d/app.ini" \
-  && printf 'ServerTokens Prod\nServerName localhost\n' > /etc/apache2/conf-available/app.conf \
-  && a2enconf app
+  && printf 'ServerTokens Prod\nServerName localhost\n' > /etc/apache2/conf-available/zz-app.conf \
+  && a2enconf zz-app
 COPY docker/apache.conf /etc/apache2/sites-available/000-default.conf
 WORKDIR /var/www/html
 COPY --from=vendor /app/vendor ./vendor
