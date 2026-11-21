@@ -1,4 +1,4 @@
-import { createTheme, Input, Paper, type MantineColorsTuple } from '@mantine/core';
+import { createTheme, Input, Notification, Paper, type MantineColorsTuple } from '@mantine/core';
 
 const teal: MantineColorsTuple = [
   '#e3faf6',
@@ -50,9 +50,10 @@ export const theme = createTheme({
   fontFamily: FONT,
   headings: { fontFamily: FONT, fontWeight: '700' },
   autoContrast: true,
-  luminanceThreshold: 0.4,
+  luminanceThreshold: 0.3,
   focusRing: 'always',
   components: {
+    Notification: Notification.extend({ defaultProps: { closeButtonProps: { 'aria-label': 'Close notification' } } }),
     Paper: Paper.extend({ styles: { root: { backgroundColor: 'var(--mantine-color-dark-6)' } } }),
     Input: Input.extend({
       styles: {
