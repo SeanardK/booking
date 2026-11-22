@@ -18,8 +18,26 @@ final class CommandTest extends ApiTestCase
         return (int) Server::database()->query($sql)->fetch_row()[0];
     }
 
+    protected function tearDown(): void
+    {
+        putenv('SEED_PASSWORD');
+        parent::tearDown();
+    }
+
+    public function testRefusesToSeedWithoutAnExplicitPassword(): void
+    {
+        putenv('SEED_PASSWORD');
+
+        [$code] = $this->spark('booking:seed');
+
+        self::assertNotSame(0, $code);
+        self::assertSame(0, $this->value('SELECT COUNT(*) FROM users'));
+        self::assertSame(0, $this->value('SELECT COUNT(*) FROM resources'));
+    }
+
     public function testSeedsDemoDataOnlyIntoAnEmptyDatabase(): void
     {
+        putenv('SEED_PASSWORD=demo-password');
         [$first] = $this->spark('booking:seed');
         [, $again] = $this->spark('booking:seed');
 
