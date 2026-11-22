@@ -16,10 +16,10 @@ ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     PORT=3000 \
     HOSTNAME=0.0.0.0 \
-    NODE_OPTIONS=--require=/app/strip-forwarded.cjs
+    NODE_OPTIONS=--require=/app/harden.cjs
 COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
-COPY --chown=node:node docker/strip-forwarded.cjs ./strip-forwarded.cjs
+COPY --chown=node:node docker/harden.cjs ./harden.cjs
 USER node
 EXPOSE 3000
 HEALTHCHECK --interval=10s --timeout=3s --start-period=20s CMD wget -qO /dev/null http://127.0.0.1:3000/sign-in || exit 1
