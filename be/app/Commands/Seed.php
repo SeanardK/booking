@@ -15,7 +15,7 @@ class Seed extends BaseCommand
 
     public function run(array $params)
     {
-        $added = (new DemoSeed())->run(Env::text('SEED_PASSWORD', 'demo-password'));
+        $added = (new DemoSeed())->run(Env::required('SEED_PASSWORD'));
         CLI::write($added ? 'Demo data added.' : 'Accounts exist, nothing added.');
 
         return EXIT_SUCCESS;
